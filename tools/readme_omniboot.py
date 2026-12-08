@@ -237,8 +237,9 @@ def boot_animation(path):
             p = os.path.join(d, f"{i:04d}.png")
             card(f.convert("RGB").resize((960, 540), Image.LANCZOS)).save(p)
             names.append(p)
-        # a key frame every 2-4 frames: lossy frames blended onto the previous one drift into blocks and ghosts
-        subprocess.run(["img2webp", "-loop", "0", "-kmin", "2", "-kmax", "4", "-lossy", "-q", "72", "-m", "6", "-d", str(1000 // gl.FPS),
+        # every frame a key frame: lossy frames blended onto the previous one drift into blocks and
+        # ghosts (a key frame every 2-4 frames still left rectangles around the moving glow)
+        subprocess.run(["img2webp", "-loop", "0", "-kmin", "0", "-kmax", "1", "-lossy", "-q", "72", "-m", "6", "-d", str(1000 // gl.FPS),
                         *names, "-o", str(path)], check=True, stdout=subprocess.DEVNULL)
 
 
