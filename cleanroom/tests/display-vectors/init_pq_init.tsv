@@ -1,0 +1,5 @@
+# init_pq_init: return 0x0
+step	op	address|service	width|arguments	value	block	subsystem	keep
+0	CALL	printf	"%s %d\n"				
+1	CALL	open	"/dev/mipi" 2				
+2	CALL	register_driver	"/dev/pq"				

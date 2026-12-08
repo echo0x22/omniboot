@@ -1,0 +1,88 @@
+{
+  "step_columns": ["operation", "signed_driver_return", "session_state", "ordered_media_services", "optional_inputs"],
+  "states": {"absent": 0, "stopped": 1, "prepared": 2, "paused": 4, "running": 8},
+  "cases": [
+    {"name": "start-pause-retry-and-stop", "options": {"extra": true, "release_rc": -5}, "steps": [
+      ["open", 0, 1, ["audio-open", "audio-close"]],
+      ["start", 0, 1, []],
+      ["init", 0, 4, ["init", "extra", "pause(1,0)"]],
+      ["pause", 0, 4, []],
+      ["start", -5, 4, ["pause(0,0)"], {"rc": -5}],
+      ["start", 7, 8, ["pause(0,0)"], {"rc": 7}],
+      ["start", 0, 8, []],
+      ["pause", -5, 8, ["pause(1,1)"], {"rc": -5}],
+      ["pause", 7, 4, ["pause(1,1)"], {"rc": 7}],
+      ["start", 0, 8, ["pause(0,0)"]],
+      ["rls", 0, 1, ["pause(1,1)", "release", "reset"], {"rc": -5, "flags": [0, 0]}],
+      ["rls", 0, 1, [], {"flags": [1, 1]}],
+      ["close", 0, 0, ["destroy"]]
+    ]},
+    {"name": "eos-after-pause", "steps": [
+      ["open", 0, 1, ["audio-open", "audio-close"]],
+      ["init", 0, 4, ["init", "pause(1,0)"]],
+      ["start", 0, 8, ["pause(0,0)"]],
+      ["poll", 0, 8, ["status"], {"repeat": 100, "output": 0}],
+      ["pause", -5, 8, ["pause(1,1)"], {"rc": -5}],
+      ["poll", 0, 8, ["status"], {"output": 1}],
+      ["pause", 0, 4, ["pause(1,1)"]],
+      ["start", 0, 8, ["pause(0,0)"]],
+      ["poll", 0, 8, ["status"], {"repeat": 100, "output": 0}],
+      ["poll", 0, 8, ["status"], {"output": 1}],
+      ["close", 0, 0, ["pause(1,1)", "window-off", "release", "reset", "destroy"]]
+    ]},
+    {"name": "init-pause-failure-and-close", "options": {"init_pause_rc": -5}, "steps": [
+      ["open", 0, 1, ["audio-open", "audio-close"]],
+      ["init", -5, 2, ["init", "pause(1,0)"]],
+      ["start", 0, 2, []],
+      ["pause", 0, 2, []],
+      ["close", 0, 0, ["pause(1,1)", "window-off", "release", "reset", "destroy"]]
+    ]},
+    {"name": "release-close-window", "steps": [
+      ["open", 0, 1, ["audio-open", "audio-close"]],
+      ["init", 0, 4, ["init", "pause(1,0)"]],
+      ["rls", 0, 1, ["pause(1,1)", "window-off", "release", "reset"], {"flags": [1, 0]}],
+      ["close", 0, 0, ["destroy"]]
+    ]},
+    {"name": "release-fill-black", "steps": [
+      ["open", 0, 1, ["audio-open", "audio-close"]],
+      ["init", 0, 4, ["init", "pause(1,0)"]],
+      ["start", 0, 8, ["pause(0,0)"]],
+      ["rls", 0, 1, ["pause(1,1)", "window-off", "release", "reset"], {"flags": [0, 1]}],
+      ["close", 0, 0, ["destroy"]]
+    ]},
+    {"name": "release-both-flags", "steps": [
+      ["open", 0, 1, ["audio-open", "audio-close"]],
+      ["init", 0, 4, ["init", "pause(1,0)"]],
+      ["rls", 0, 1, ["pause(1,1)", "window-off", "release", "reset"], {"flags": [1, 1]}],
+      ["close", 0, 0, ["destroy"]]
+    ]},
+    {"name": "close-running", "options": {"extra": true}, "steps": [
+      ["open", 0, 1, ["audio-open", "audio-close"]],
+      ["init", 0, 4, ["init", "extra", "pause(1,0)"]],
+      ["start", 0, 8, ["pause(0,0)"]],
+      ["close", 0, 0, ["pause(1,1)", "window-off", "release", "reset", "destroy"]]
+    ]},
+    {"name": "two-opens-and-reopen", "options": {"audio_fd": -6}, "steps": [
+      ["open", 0, 1, ["audio-open", "clock"]],
+      ["open", 0, 1, [], {"slot": 1}],
+      ["init", 0, 4, ["init", "pause(1,0)"]],
+      ["init", 0, 4, ["init", "pause(1,0)"], {"slot": 1}],
+      ["start", 0, 8, ["pause(0,0)"], {"slot": 1}],
+      ["close", 0, 0, ["pause(1,1)", "window-off", "release", "reset", "destroy"]],
+      ["pause", 0, 4, ["pause(1,1)"], {"slot": 1}],
+      ["close", 0, 0, ["pause(1,1)", "window-off", "release", "reset", "destroy"], {"slot": 1}],
+      ["open", 0, 1, ["audio-open", "clock"], {"slot": 1}],
+      ["close", 0, 0, [], {"slot": 1}]
+    ]},
+    {"name": "allocation-failure-and-no-session", "options": {"malloc_fail": true}, "steps": [
+      ["open", -12, 0, []],
+      ["start", -19, 0, []],
+      ["pause", -19, 0, []],
+      ["rls", -19, 0, []]
+    ]},
+    {"name": "missing-session-mutex", "options": {"no_session_mutex": true}, "steps": [
+      ["open", 0, 1, ["audio-open", "audio-close"]],
+      ["close", 0, 0, []]
+    ]}
+  ]
+}

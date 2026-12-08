@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" width="560" height="140" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#c98a2b" stop-opacity="0.42"/><stop offset="1" stop-color="#c98a2b" stop-opacity="0"/></radialGradient></defs>
+<circle cx="70" cy="70" r="64" fill="url(#glow)"/>
+<circle cx="70.0" cy="36.0" r="6.0" fill="#c98a2b" fill-opacity="1.00"/>
+<circle cx="83.0" cy="38.6" r="2.6" fill="#c98a2b" fill-opacity="0.22"/>
+<circle cx="94.0" cy="46.0" r="2.6" fill="#c98a2b" fill-opacity="0.22"/>
+<circle cx="101.4" cy="57.0" r="2.6" fill="#c98a2b" fill-opacity="0.22"/>
+<circle cx="104.0" cy="70.0" r="2.6" fill="#c98a2b" fill-opacity="0.23"/>
+<circle cx="101.4" cy="83.0" r="2.7" fill="#c98a2b" fill-opacity="0.24"/>
+<circle cx="94.0" cy="94.0" r="2.8" fill="#c98a2b" fill-opacity="0.26"/>
+<circle cx="83.0" cy="101.4" r="2.9" fill="#c98a2b" fill-opacity="0.29"/>
+<circle cx="70.0" cy="104.0" r="3.1" fill="#c98a2b" fill-opacity="0.33"/>
+<circle cx="57.0" cy="101.4" r="3.3" fill="#c98a2b" fill-opacity="0.38"/>
+<circle cx="46.0" cy="94.0" r="3.5" fill="#c98a2b" fill-opacity="0.44"/>
+<circle cx="38.6" cy="83.0" r="3.8" fill="#c98a2b" fill-opacity="0.50"/>
+<circle cx="36.0" cy="70.0" r="4.2" fill="#c98a2b" fill-opacity="0.58"/>
+<circle cx="38.6" cy="57.0" r="4.6" fill="#c98a2b" fill-opacity="0.67"/>
+<circle cx="46.0" cy="46.0" r="5.0" fill="#c98a2b" fill-opacity="0.77"/>
+<circle cx="57.0" cy="38.6" r="5.5" fill="#c98a2b" fill-opacity="0.88"/>
+<text x="132" y="92" font-size="64" fill="#1f1b24" letter-spacing="-1"><tspan font-weight="800">omni</tspan><tspan font-weight="300">boot</tspan></text>
+</svg>

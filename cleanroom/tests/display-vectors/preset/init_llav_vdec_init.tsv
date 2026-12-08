@@ -1,0 +1,14 @@
+# init_llav_vdec_init with the registers of preset.tsv
+step	op	address|service	width|arguments	value	block	subsystem
+0	CALL	hc_clk_enable	10			
+1	CALL	hc_clk_enable	27			
+2	R	0x18800080	4	0x0	SYS	sysdts
+3	W	0x18800080	4	0x0	SYS	sysdts
+4	R	0x18800084	4	0xc7bb69f6	SYS	sysdts
+5	W	0x18800084	4	0x47bb69f6	SYS	sysdts
+6	R	0x18800000	4	0x1600ab01	SYS	sysdts
+7	R	0x18800000	4	0x1600ab01	SYS	sysdts
+8	R	0x188003a0	4	0x186c39e8	SYS	sysdts
+9	W	0x188003a0	4	0x80cf39e8	SYS	sysdts
+10	R	0x1880007c	4	0xbbe9c675	SYS	sysdts
+11	W	0x1880007c	4	0xbde9c675	SYS	sysdts

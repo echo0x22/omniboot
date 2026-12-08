@@ -1,0 +1,564 @@
+#define HCRTOS_SYSMEM_OFFSET (0)
+/* VF320: this db DTS hardcodes the memory-mapping nodes (flattened), so unlike the
+ * c3/hc15xx DTSes it never #defines HCRTOS_BOOTMEM_OFFSET. The apps-bootloader
+ * load-address pre-hook needs that macro. Define it to match this DTS's own
+ * memory-mapping/bootmem node (reg = <0x26d0000 0x2000000>): boot RAM load offset
+ * 0x26d0000 (-> 0x826d0000 once OR'd with 0x80000000). Cross-checks with the
+ * formula: (sysmem 0x46d6270 - bootmem 0x2000000) & 0xffff0000 = 0x26d0000.
+ * Validated for real by byte-comparing the built hcboot against the factory boot. */
+#define HCRTOS_BOOTMEM_OFFSET (0x26d0000)
+
+/dts-v1/;
+
+/ {
+
+	hcrtos {
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+
+		memory-mapping {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+
+			bootmem {
+				reg = <0x26d0000 0x2000000>;
+			};
+
+			sysmem {
+				reg = <0x00 0x46d6270>;
+			};
+
+			mmz0 {
+				id = <0x00>;
+				reg = <0x4b82c70 0x347d390>;
+				blocklog = <0x0c>;
+			};
+
+			mmz1 {
+				id = <0x01>;
+				reg = <0x46d6270 0x4aca00>;
+				blocklog = <0x0c>;
+				mmzname = "kshm";
+			};
+		};
+
+		board {
+			label = "hc1600a@dbD3100v10";
+		};
+
+		scpu {
+			clock = <0x07>;
+			scpu-dig-pll-clk = <0x320>;
+		};
+
+		mcpu {
+			clock = <0x04>;
+			mcpu-dig-pll-clk = <0x384>;
+		};
+
+		standby {
+			ir = <0x140 0x300>;
+			adc = <0x00 0x00 0x64>;
+		};
+
+		hdmi {
+			tx_source = <0x00>;
+			i2c-devpath = "/dev/i2c0";
+			pinmux-hotplug = <0x10 0x01>;
+			status = "disabled";
+		};
+
+		hdmi_rx {
+			pinmux-hotplugin = <0x75 0x00>;
+			pinmux-detect = <0x75 0x03>;
+			status = "okay";
+		};
+
+		hdmi_i2cs@3 {
+			device_type = "hichip,hcrtos-setup-setbit";
+			reg_bit = <0xb8800094 0x12 0x01>;
+			pinmux-active = <0x76 0x08 0x77 0x08>;
+			slave-addr = <0x50>;
+			eddc-addr = <0x60>;
+			status = "okay";
+		};
+
+		video-engine {
+			clock = <0x05>;
+			ve-dig-pll-clk = <0x1f4>;
+			dynamic-resolution-support = <0x00>;
+			video-in-support = <0x01>;
+			mm-fb-size = <0x10cf200>;
+			mm-vbv-size = <0x12c000>;
+			mm-mf-size = <0x198c00>;
+			mm-vin-fb-size = <0xff0000>;
+			avc-extra-fb-num = <0x03>;
+			avc-mb-nei-size = <0xf000>;
+			avc-cmd-queue-size = <0x10000>;
+			avc-vbv-size = <0x80000>;
+			avc-mem-size = <0x31fc000>;
+			status = "okay";
+		};
+
+		de-engine {
+			de4k-clock = <0x06>;
+			de-dig-pll-clk = <0x190>;
+			dual-output = <0x01>;
+			mm-vc-fb-size = <0x19e000>;
+			de4k-output = <0x00>;
+			tvtype = <0x0f>;
+			cvbs-output = <0x00>;
+			vga-output = <0x00>;
+			sde-en = <0x00>;
+			status = "okay";
+
+			VPInitInfo {
+
+				rgb-cfg {
+					b-rgb-enable = <0x01>;
+					rgb-mode = <0x00>;
+					prgb-mode = <0x00>;
+					lcd-width = <0x500>;
+
+					timing-para {
+						b-enable = <0x01>;
+						output-clock = <0x04>;
+						h-total-len = <0x550>;
+						v-total-len = <0x2f8>;
+						h-active-len = <0x500>;
+						v-active-len = <0x2d0>;
+						h-front-len = <0x1e>;
+						h-sync-len = <0x14>;
+						h-back-len = <0x1e>;
+						v-front-len = <0x13>;
+						v-sync-len = <0x02>;
+						v-back-len = <0x13>;
+						h-sync-level = <0x01>;
+						v-sync-level = <0x01>;
+						frame-rate = <0xea60>;
+					};
+				};
+			};
+		};
+
+		uart@0 {
+			pinmux-active = <0x76 0x04 0x77 0x04>;
+			device_type = "hichip,hcrtos-setup-setbit";
+			reg_bit = <0xb8800094 0x12 0x01>;
+			devpath = "/dev/uart0";
+			status = [6f 6b 61 79 00 00 00 00 00];
+		};
+
+		uart@1 {
+			pinmux-active = <0x6e 0x02 0x73 0x02>;
+			device_type = "hichip,hcrtos-setup-setbit";
+			reg_bit = <0xb8800094 0x14 0x01 0xb8800094 0x18 0x01>;
+			devpath = "/dev/uart1";
+			status = "okay";
+		};
+
+		uart@2 {
+			devpath = "/dev/uart2";
+			status = "disabled";
+		};
+
+		uart@3 {
+			devpath = "/dev/uart3";
+			status = "disabled";
+		};
+
+		uart_dummy {
+			devpath = "/dev/uart_dummy";
+			status = "okay";
+		};
+
+		i2c@0 {
+			devpath = "/dev/i2c0";
+			status = "disabled";
+		};
+
+		i2c@1 {
+			devpath = "/dev/i2c1";
+			status = "disabled";
+		};
+
+		i2c@2 {
+			devpath = "/dev/i2c2";
+			status = "disabled";
+		};
+
+		i2c@3 {
+			devpath = "/dev/i2c3";
+			status = "disabled";
+		};
+
+		virtuart {
+			devpath = "/dev/virtuart";
+			status = "okay";
+		};
+
+		pok {
+			devpath = "/dev/pok";
+			status = "okay";
+		};
+
+		efuse {
+			devpath = "/dev/efuse";
+			status = "okay";
+		};
+
+		stdio {
+			serial0 = "/hcrtos/uart@0";
+		};
+
+		boot-stdio {
+			serial0 = "/hcrtos/uart@0";
+		};
+
+		bluetooth {
+			devpath = "/dev/uart1";
+			status = "okay";
+		};
+
+		i2s {
+			/* VF320: ef2eff2 added pinmux-clock here which mis-routed audio
+			 * (no sound). Golden/factory has NO i2s pinmux - the i2so driver
+			 * uses its correct built-in default route. Reverted. */
+			status = "okay";
+			ejtag = "disabled";
+		};
+
+		cs4344 {
+			status = "okay";
+		};
+
+		cjc8988 {
+			status = "disabled";
+		};
+
+		wm8960 {
+			status = "disabled";
+		};
+
+		i2so {
+			/* VF320: ef2eff2's pinmux-data=<0x05 0x02> forced I2S_DATAO onto
+			 * pin L05 (wrong) = silent. Golden leaves it unset (driver default
+			 * route) and gives L05 to spdif-out. Reverted to restore sound. */
+			volume = <0xff>;
+			status = "okay";
+		};
+
+		i2si {
+			volume = <0xff>;
+			/* VF320 golden/factory keeps this disabled; HDMI uses direct
+			 * bypass-to-I2SO, not HDMI RX -> I2SI -> I2SO. */
+			status = "disabled";
+		};
+
+		i2si0 {
+			status = "disabled";
+		};
+
+		i2si1 {
+			status = "disabled";
+		};
+
+		i2si2 {
+			status = "disabled";
+		};
+
+		spdif-out {
+			/* VF320: restored to golden (ef2eff2 had disabled it + stolen its
+			 * pin L05 for i2so). Golden owns L05 as SPDIF func 0x03. */
+			pinmux-data = <0x05 0x03>;
+			status = "okay";
+		};
+
+		spdif-in {
+			status = "okay";
+		};
+
+		pcmi {
+			status = "disabled";
+		};
+
+		pcmi0 {
+			status = "disabled";
+		};
+
+		pcmi1 {
+			status = "disabled";
+		};
+
+		pcmi2 {
+			status = "disabled";
+		};
+
+		pcmo {
+			status = "disabled";
+		};
+
+		tdmi {
+			status = "disabled";
+		};
+
+		pdmi0 {
+			status = "disabled";
+		};
+
+		pdmi1 {
+			status = "disabled";
+		};
+
+		pdmi2 {
+			status = "disabled";
+		};
+
+		irc {
+			pinmux-active = <0x0e 0x01>;
+			linux,rc-map-name = "rc-hcdemo";
+			status = "okay";
+		};
+
+		touch-adc {
+			status = "disabled";
+		};
+
+		key-adc@0 {
+			status = "okay";
+			adc_ref_voltage = <0x762>;
+			key-num = <0x06>;
+			key-map = <0x00 0x64 0x74 0xc9 0x1e5 0x160 0x1e6 0x306 0xae 0x307 0x410 0x6a 0x411 0x546 0x8b 0x547 0x60e 0x69>;
+		};
+
+		hcfota-upgrade {
+			adc_key = <0x201>;
+			status = "okay";
+		};
+
+		upgrade_led {
+			pinmux-active = <0x64 0x00>;
+			led-gpio = <0x64 0x00>;
+			status = "okay";
+		};
+
+		persistentmem {
+			mtdname = "persistentmem";
+			size = <0x1000>;
+			status = "okay";
+		};
+
+		sfspi {
+			pinmux-active = <0x6f 0x01 0x70 0x01 0x71 0x01 0x72 0x01>;
+			sclk = <0x2faf080>;
+			dma-mode = <0x01>;
+			status = "okay";
+
+			spi_nor_flash {
+				spi-tx-bus-width = <0x01>;
+				spi-rx-bus-width = <0x01>;
+				reg = <0x00>;
+				status = "okay";
+
+				partitions {
+					part-num = <0x05>;
+					part1-label = "boot";
+					part1-reg = <0x00 0x96000>;
+					part1-filename = "bootloader.bin";
+					part2-label = "individual";
+					part2-reg = <0x96000 0x10000>;
+					part2-filename = "hrxkey.bin";
+					part3-label = "eromfs";
+					part3-reg = <0xa6000 0x73a000>;
+					part3-filename = "romfs.img";
+					part4-label = "firmware";
+					part4-reg = <0x7e0000 0x800000>;
+					part4-filename = "projector.uImage";
+					part5-label = "persistentmem";
+					part5-reg = <0xfe0000 0x20000>;
+					part5-filename = "persistentmem.bin";
+				};
+			};
+
+			spidev@0 {
+				devpath = "/dev/spidev0";
+				reg = <0x00>;
+				spi-max-frequency = <0x2faf080>;
+				status = "okay";
+			};
+		};
+
+		pwm@0 {
+			pinmux-active = <0x60 0x04>;
+			devpath = "/dev/pwm0";
+			status = "okay";
+		};
+
+		lcd-onlyspi {
+			spi-gpio-sck = <0x93>;
+			spi-gpio-mosi = <0x92>;
+			spi-gpio-cs = <0x90>;
+			reset = <0x99>;
+			spi-gpio-stbyb = <0x98>;
+			default-off;
+			status = "okay";
+		};
+
+		lvds@0xb8860000 {
+			device_type = "hichip,hcrtos-setup-setbit";
+			backlight-pwmdev = "/dev/pwm0";
+			backlight-frequency = <0xc350>;
+			reg_bit = <0xb8800094 0x10 0x01 0xb8800174 0x14 0x01 0xb8800174 0x15 0x01 0xb8800184 0x18 0x01>;
+			lcd-power-gpios-rtos = <0x64 0x01>;
+			lcd-backlight-gpios-rtos = <0x01 0x00>;
+			status = "okay";
+			reg = <0xb8860000 0x200 0xb8800000 0x500>;
+			lvds_ch0-type = "lvds";
+			lvds_ch1-type = "gpio";
+			channel-mode = <0x00>;
+			map-mode = <0x00>;
+			ch0-src-sel = <0x00>;
+			ch1-src-sel = <0x00>;
+			ch0-invert-clk-sel = <0x00>;
+			ch1-invert-clk-sel = <0x00>;
+			ch0-clk-gate = <0x00>;
+			ch1-clk-gate = <0x00>;
+			hsync-polarity = <0x01>;
+			vsync-polarity = <0x01>;
+			even-odd-adjust-mode = <0x00>;
+			even-odd-init-value = <0x00>;
+			src-sel = <0x00>;
+		};
+
+		lcd {
+			lcd-map-name = "lcd-onlyspi";
+			default-off;
+			pwm-power-duty = <0x64>;
+			status = "okay";
+		};
+
+		fb0 {
+			bits_per_pixel = <0x20>;
+			xres = <0x500>;
+			yres = <0x2d0>;
+			xres_virtual = <0x500>;
+			yres_virtual = <0x2d0>;
+			xoffset = <0x00>;
+			yoffset = <0x00>;
+			scale = <0x500 0x2d0 0x780 0x438>;
+			reg = <0xb8808000 0x1000>;
+			buffer-source = "system";
+			extra-buffer-size = <0x9ca000>;
+			buffer-phy-static = <0x46d6270 0x00>;
+			status = "okay";
+		};
+
+		boot-fb0 {
+			bits_per_pixel = <0x10>;
+			xres = <0x500>;
+			yres = <0x2d0>;
+			xres_virtual = <0x500>;
+			yres_virtual = <0x2d0>;
+			xoffset = <0x00>;
+			yoffset = <0x00>;
+			scale = <0x500 0x2d0 0x780 0x438>;
+			reg = <0xb8808000 0x1000>;
+			buffer-source = "system";
+			extra-buffer-size = <0x00>;
+			status = "okay";
+		};
+
+		fb1 {
+			reg = <0xb8808080 0x1000>;
+			bits_per_pixel = <0x08>;
+			xres = <0x500>;
+			yres = <0x2d0>;
+			xres_virtual = <0x500>;
+			yres_virtual = <0x2d0>;
+			xoffset = <0x00>;
+			yoffset = <0x00>;
+			scale = <0x500 0x2d0 0x780 0x438>;
+			buffer-source = "system";
+			pre-multiply = <0x00>;
+			extra-buffer-size = <0x00>;
+			status = "disabled";
+		};
+
+		rotate {
+			rotate = <0xb4>;
+			flip_support = <0x01>;
+			h_flip = <0x01>;
+			v_flip = <0x00>;
+			status = "okay";
+		};
+
+		wifi_pw_enable {
+			gpio_active = <0x01>;
+			pm_mode = <0x01>;
+			status = "disabled";
+		};
+
+		usb0 {
+			reg = <0x18844000 0x1000>;
+			interrupts = <0x35 0x34>;
+			interrupt-names = "mc", "dma";
+			dr_mode = "host";
+			index_num = <0x00>;
+			ctrl_base = <0x18800000>;
+			status = "okay";
+		};
+
+		usb1 {
+			reg = <0x18850000 0x1000>;
+			interrupts = <0x33 0x32>;
+			interrupt-names = "mc", "dma";
+			dr_mode = "host";
+			index_num = <0x01>;
+			ctrl_base = <0x18800000>;
+			status = "okay";
+		};
+
+		mmc {
+			hcrtos-compatible = "hichip,dw-mshc";
+			reg = <0x1884c000 0x2000>;
+			card-detect-delay = <0xc8>;
+			clock-frequency = <0xbcd3d80>;
+			interrupts = <0x0a>;
+			status = "disabled";
+			bus-width = <0x04>;
+			non-removable;
+			cap-sd-highspeed;
+			sd-uhs-sdr12;
+			sd-uhs-sdr25;
+			sd-uhs-ddr50;
+			sd-uhs-sdr50;
+			sd-uhs-sdr104;
+		};
+
+		ge@18806000 {
+			reg = <0xb8806000 0x2000 0xb8800000 0x1000>;
+			interrupts = <0x04>;
+			cmdq_buf_size = <0x3c000>;
+			status = "okay";
+		};
+
+		dsc@0x18870000 {
+			compatible = "hichip,dsc";
+			reg = <0xb8834000 0x1000>;
+			interrupts = <0x2c>;
+			status = "okay";
+		};
+
+		viddec {
+			kshm_size = <0x400000>;
+		};
+
+		auddec {
+			kshm_size = <0xa0000>;
+		};
+
+		cvbs-in {
+			buf-circuit = <0x00>;
+		};
+	};
+};

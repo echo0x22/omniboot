@@ -1,0 +1,98 @@
+config CONFIG_DRV_LCD_DEV
+	bool "lcd dev"
+	default n
+
+config CONFIG_DRV_LCD_ONLYSPI
+	bool "lcd onlyspi (gpio-only LVDS panel, VF320)"
+	default n
+
+config CONFIG_DRV_LCD_NT35510
+	bool "lcd nt35510 support"
+	default n
+
+config CONFIG_DRV_LCD_GC9505
+	bool "lcd gc9505 support"
+	default n
+
+config CONFIG_DRV_LCD_JDI026
+	bool "lcd jdi026 support"
+	default n
+
+config CONFIG_DRV_LCD_SC5014A
+	bool "lcd sc5014 support"
+	default n
+
+config CONFIG_DRV_LCD_JD9168
+	bool "lcd jd9168 support"
+	default n
+
+config CONFIG_DRV_LCD_JD9168V2
+	bool "lcd jd9168v2 support"
+	default n
+
+config CONFIG_DRV_LCD_ST7789V2
+	bool "lcd st7789v2 support"
+	default n
+
+config CONFIG_DRV_LCD_N116BGE
+	bool "lcd n116bge support"
+	default n
+
+config CONFIG_DRV_LCD_ST7265
+	bool "lcd st7265 support"
+	default n
+
+config CONFIG_DRV_LCD_ST7789V3
+	bool "lcd st7789v3"
+	default n
+
+config CONFIG_DRV_ECX336CN
+	bool "lcd ecx336cn"
+	default n
+
+config CONFIG_DRV_ST7701S
+	bool "lcd st7701s"
+	default n
+
+config CONFIG_DRV_SONY106
+	bool "lcd sony106"
+	default n
+
+config CONFIG_DRV_9306_MCU
+	bool "lcd 9306 mcu"
+	default n
+
+config CONFIG_DRV_ST7701Sv2
+	bool "lcd st7701sv2"
+	default n
+
+config CONFIG_DRV_UNIVDEV
+	bool "lcd univdev"
+	select CONFIG_HC_GPIO_SPI
+	select CONFIG_SPI_SPIDEV
+	select CONFIG_I2C_GPIO_MASTER
+	select CONFIG_I2C_DRIVER
+	default n
+
+config CONFIG_DRV_ST7701SV3
+	bool "lcd st7701sv3"
+	default n
+
+config CONFIG_DRV_LCD_DSI0
+	bool "lcd mipi dsi0 init"
+	default n
+	depends on CONFIG_DRV_MIPI
+
+config CONFIG_DRV_LCD_DSI_JJ101L008
+	bool "lcd mipi dsi jj101l008"
+	default n
+	depends on CONFIG_DRV_MIPI
+
+config CONFIG_DRV_LCD_DSI_JD9365DA
+	bool "lcd mipi dsi JD9365DA"
+	default n
+	depends on CONFIG_DRV_MIPI
+	
+config CONFIG_DRV_BACKLIGHT
+	bool "backlight support"
+	default n

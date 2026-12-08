@@ -1,0 +1,8 @@
+# ioctl_DIS_GET_SCREEN_INFO: return 0x0; argument buffer after the call: 01000000000000000005d002
+step	op	address|service	width|arguments	value	block	subsystem	keep
+0	R	0x18808190	4	0x800100	DE-HD	de-hd	
+1	R	0x18800000	4	0x1600ab01	SYS	de-hd	
+2	R	0x18800000	4	0x1600ab01	SYS	de-hd	
+3	R	0x18808300	4	0x0	DE-HD	de-hd	
+4	R	0x18800000	4	0x1600ab01	SYS	de-hd	
+5	R	0x18800000	4	0x1600ab01	SYS	de-hd	

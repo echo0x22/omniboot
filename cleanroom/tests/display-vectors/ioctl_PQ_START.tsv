@@ -1,0 +1,8 @@
+# ioctl_PQ_START: return 0x0
+step	op	address|service	width|arguments	value	block	subsystem	keep
+0	CALL	hc_clk_enable	70				
+1	R	0x1880044c	4	0x0	SYS	pq-dev	
+2	R	0x1880044c	4	0x0	SYS	pq-dev	
+3	R	0x1880044c	4	0x0	SYS	pq-dev	
+4	CALL	printf	"pq rgb cfg:%d %d %d\n"				
+5	CALL	printf	"pq_reg_vblank_cb\n"				

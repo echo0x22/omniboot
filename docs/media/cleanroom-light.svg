@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 176" width="1000" height="176" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<rect x="1" y="1" width="998" height="174" rx="18" fill="#f7f4ef" stroke="#ddd6cc"/>
+<text x="28" y="44" font-size="20" font-weight="700" fill="#1f1b24">9 of 9 vendor driver archives replaced</text>
+<text x="28" y="66" font-size="13" fill="#6b6470">written from specifications and test vectors; release 2611272209 links none of HiChip's driver blobs</text>
+<rect x="28" y="92" width="91" height="26" rx="13" fill="none" stroke="#ffb347" stroke-opacity="0.8"/>
+<path d="M40 105 l4 4 l8 -9" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="109.5" font-size="12.5" fill="#1f1b24">libviddrv</text>
+<rect x="129" y="92" width="149" height="26" rx="13" fill="none" stroke="#ff6b6b" stroke-opacity="0.8"/>
+<path d="M141 105 l4 4 l8 -9" fill="none" stroke="#ff6b6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="159" y="109.5" font-size="12.5" fill="#1f1b24">libviddrv_h264dec</text>
+<rect x="288" y="92" width="96" height="26" rx="13" fill="none" stroke="#7ee08a" stroke-opacity="0.8"/>
+<path d="M300 105 l4 4 l8 -9" fill="none" stroke="#7ee08a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="318" y="109.5" font-size="12.5" fill="#1f1b24">libauddrv</text>
+<rect x="393" y="92" width="98" height="26" rx="13" fill="none" stroke="#5fb6ff" stroke-opacity="0.8"/>
+<path d="M405 105 l4 4 l8 -9" fill="none" stroke="#5fb6ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="423" y="109.5" font-size="12.5" fill="#1f1b24">libauddsp</text>
+<rect x="501" y="92" width="95" height="26" rx="13" fill="none" stroke="#b48cff" stroke-opacity="0.8"/>
+<path d="M513 105 l4 4 l8 -9" fill="none" stroke="#b48cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="531" y="109.5" font-size="12.5" fill="#1f1b24">libusbdrv</text>
+<rect x="606" y="92" width="125" height="26" rx="13" fill="none" stroke="#ffb347" stroke-opacity="0.8"/>
+<path d="M618 105 l4 4 l8 -9" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="636" y="109.5" font-size="12.5" fill="#1f1b24">libusbdrv_msc</text>
+<rect x="741" y="92" width="71" height="26" rx="13" fill="none" stroke="#ff6b6b" stroke-opacity="0.8"/>
+<path d="M753 105 l4 4 l8 -9" fill="none" stroke="#ff6b6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="771" y="109.5" font-size="12.5" fill="#1f1b24">liblnx</text>
+<rect x="822" y="92" width="96" height="26" rx="13" fill="none" stroke="#7ee08a" stroke-opacity="0.8"/>
+<path d="M834 105 l4 4 l8 -9" fill="none" stroke="#7ee08a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="852" y="109.5" font-size="12.5" fill="#1f1b24">libavsync</text>
+<rect x="28" y="126" width="98" height="26" rx="13" fill="none" stroke="#5fb6ff" stroke-opacity="0.8"/>
+<path d="M40 139 l4 4 l8 -9" fill="none" stroke="#5fb6ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="143.5" font-size="12.5" fill="#1f1b24">libmipidrv</text>
+</svg>

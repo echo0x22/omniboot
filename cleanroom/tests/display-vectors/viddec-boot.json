@@ -1,0 +1,191 @@
+{
+  "input": {
+    "description": "Two synthetic black 1280x720 Baseline frames at 25 fps. Annex B, AUD per AU, no audio.",
+    "bytes": 2793,
+    "sha256": "da56d1fc68e8322348fb7e795874c095275f95e4b7411bec3d8b3a9f2c7d8fce",
+    "au_lengths": [
+      2776,
+      17
+    ],
+    "zlib_base64": "eNpjYGBg5BRgAJLpTgfkbzIEsO5mBHKZGUAEs8LHZpUGkGTG6ebTCkA6taOF+1NSA8PqM3OoCuaWXo8dRaNoFI2iUTSKRtEoGkWjiFwUB2q0choACcdZFqIPmFsSABNM9eQ="
+  },
+  "expected": {
+    "raw-two-au": {
+      "config_sha256": "a0b4490babcb8101ba546ea060cf8fa70ba4ab9bf64ff871cb7ab8ddb482e247",
+      "write_lengths": [
+        16,
+        2776,
+        16,
+        17,
+        16,
+        5
+      ],
+      "headers_hex": [
+        "0000000028000000d80a000000000000",
+        "28000000280000001100000000000000",
+        "ffffffff280000000500000000000000"
+      ],
+      "payload_sha256": [
+        "1e3568e8b758a5b686b7ff6737f8cd667fc66ca42ac7ab3af9e86b6c3bdfb821",
+        "404b440d607ff8a63ea4755c4237ad33650a8edcc5518fad5cbf7861099df04b",
+        "1e157f6d1f6c87b740b9bf7a0f929bcc8e317a0c6cbf6e68607d053c5feca7d9"
+      ],
+      "delays_us": [
+        40000,
+        40000
+      ],
+      "opens_for_two_plays": 1,
+      "init_calls": 1,
+      "clip_bytes_poisoned_on_free": 2793,
+      "consumer_reads_verified": 3
+    },
+    "control-and-drain": {
+      "duplicate_init_errno": 16,
+      "pause_resume_calls": 4,
+      "eos_hex": "00000000000000000000008000000000",
+      "poll_pending": 0,
+      "poll_complete": 1,
+      "first_complete_poll_without_first_picture": 101,
+      "status_error_errno": 5,
+      "read_pending_header_after_release": -1,
+      "driver_allocations_after_close": 0
+    },
+    "ownership-cpu": {
+      "header_hex": "78000000280000000102000000000000",
+      "body_sha256": "e35cd430689e2ecbee05fe150b03307cf9c28520b4137e29f60229dee702deb1",
+      "poison_hex": "a5",
+      "dma": []
+    },
+    "ownership-modeled-dma": {
+      "header_hex": "78000000280000000102000000000000",
+      "body_sha256": "e35cd430689e2ecbee05fe150b03307cf9c28520b4137e29f60229dee702deb1",
+      "poison_hex": "a5",
+      "dma": [
+        [
+          "submit",
+          513
+        ],
+        [
+          "wait",
+          513
+        ]
+      ]
+    },
+    "dma-submit-unavailable": {
+      "write_result": 513,
+      "queue_read_result": -1
+    },
+    "extra-0": {
+      "length": 4,
+      "body_sha256": "67fcf0f11973700c10f6d31c27abd2c03c6b170536eea7691d94d1dfcbd2b209",
+      "distinct_allocation": true,
+      "freed_at_release": true
+    },
+    "extra-1": {
+      "length": 513,
+      "body_sha256": "e35cd430689e2ecbee05fe150b03307cf9c28520b4137e29f60229dee702deb1",
+      "distinct_allocation": true,
+      "freed_at_release": true
+    },
+    "queue-pressure": {
+      "queue_size": 128,
+      "write_results": [
+        16,
+        20,
+        16,
+        -1
+      ],
+      "retry_only_payload": 33
+    },
+    "stock-h264": {
+      "table_keys": [
+        2
+      ],
+      "driver_init_result": -135,
+      "ioctl_result": -1,
+      "errno": 135
+    },
+    "stock-eos-producer": {
+      "events": [
+        [
+          "write",
+          "00000000000000000000008000000000"
+        ],
+        [
+          "sleep_us",
+          10000
+        ],
+        [
+          "write",
+          "00000000000000000000008000000000"
+        ]
+      ]
+    },
+    "consumer-eos": {
+      "polls_before_write_after_write_after_consume_pending_after_output_empty": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "first_picture_preseeded": true
+    },
+    "raw-failure-open": {
+      "play_result": -1,
+      "viddec_close_calls": 0,
+      "intercepted_write_lengths": []
+    },
+    "raw-failure-init": {
+      "play_result": -1,
+      "viddec_close_calls": 1,
+      "intercepted_write_lengths": []
+    },
+    "raw-failure-start": {
+      "play_result": 0,
+      "viddec_close_calls": 0,
+      "intercepted_write_lengths": []
+    },
+    "raw-failure-body": {
+      "play_result": -1,
+      "viddec_close_calls": 0,
+      "intercepted_write_lengths": [
+        16,
+        2776
+      ]
+    },
+    "raw-failure-tail": {
+      "play_result": 0,
+      "viddec_close_calls": 0,
+      "intercepted_write_lengths": [
+        16,
+        2776,
+        16,
+        17,
+        16,
+        5
+      ]
+    },
+    "fallback-selection": {
+      "mount_failed": [],
+      "loop_present": [
+        "stat /etc/boot_loop.264",
+        "start worker"
+      ],
+      "task_creation_and_one_shot_failed": [
+        "stat /etc/boot_loop.264",
+        "start worker",
+        "raw /etc/boot_loop.264"
+      ],
+      "loop_missing_raw_ok": [
+        "stat /etc/boot_loop.264",
+        "raw /etc/logo.264"
+      ],
+      "both_raw_options_failed": [
+        "stat /etc/boot_loop.264",
+        "raw /etc/logo.264",
+        "container /etc/logo.hc",
+        "wait"
+      ]
+    }
+  }
+}

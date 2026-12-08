@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 34" width="1060" height="34" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<rect x="2" y="2" width="166" height="30" rx="15.0" fill="#1d1a22" stroke="#3a3440"/>
+<circle cx="15" cy="17.0" r="3.2" fill="#ffb347"/>
+<text x="24" y="21.5" font-size="12.5" fill="#a59c92">Release</text>
+<text x="78" y="21.5" font-size="12.5" font-weight="600" fill="#f2ece4">2611272209</text>
+<rect x="186" y="2" width="140" height="30" rx="15.0" fill="#1d1a22" stroke="#3a3440"/>
+<circle cx="199" cy="17.0" r="3.2" fill="#ff6b6b"/>
+<text x="208" y="21.5" font-size="12.5" fill="#a59c92">DDR3</text>
+<text x="249" y="21.5" font-size="12.5" font-weight="600" fill="#f2ece4">1066 MHz</text>
+<rect x="344" y="2" width="173" height="30" rx="15.0" fill="#1d1a22" stroke="#3a3440"/>
+<circle cx="357" cy="17.0" r="3.2" fill="#7ee08a"/>
+<text x="366" y="21.5" font-size="12.5" fill="#a59c92">Boots</text>
+<text x="408" y="21.5" font-size="12.5" font-weight="600" fill="#f2ece4">Linux from USB</text>
+<rect x="535" y="2" width="179" height="30" rx="15.0" fill="#1d1a22" stroke="#3a3440"/>
+<circle cx="548" cy="17.0" r="3.2" fill="#5fb6ff"/>
+<text x="557" y="21.5" font-size="12.5" fill="#a59c92">Updates</text>
+<text x="614" y="21.5" font-size="12.5" font-weight="600" fill="#f2ece4">from the stick</text>
+<rect x="731" y="2" width="168" height="30" rx="15.0" fill="#1d1a22" stroke="#3a3440"/>
+<circle cx="744" cy="17.0" r="3.2" fill="#b48cff"/>
+<text x="753" y="21.5" font-size="12.5" fill="#a59c92">Vendor drivers</text>
+<text x="848" y="21.5" font-size="12.5" font-weight="600" fill="#f2ece4">0 of 9</text>
+<rect x="917" y="2" width="141" height="30" rx="15.0" fill="#1d1a22" stroke="#3a3440"/>
+<circle cx="930" cy="17.0" r="3.2" fill="#ffb347"/>
+<text x="939" y="21.5" font-size="12.5" fill="#a59c92">Licence</text>
+<text x="994" y="21.5" font-size="12.5" font-weight="600" fill="#f2ece4">GPL-2.0</text>
+</svg>

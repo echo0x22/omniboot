@@ -1,0 +1,16 @@
+# Nothing built from HiChip's SDK belongs in this repository.
+*.bin
+*.out
+*.elf
+*.o
+*.a
+*.abs
+*.uImage
+*.dtb
+*.264
+*.hc
+*.pcm
+*.img
+__pycache__/
+*.pyc
+cleanroom/*/build/
