@@ -79,6 +79,13 @@ Read [docs/FLASHING.md](docs/FLASHING.md) first. The hard rules:
 
 ## Verification & known limits
 
+The optional [Linux handoff patch](patches/clean10b-tail-overlap.patch) starts the video fade
+during the end of the existing chime. In a timing model it shortened the normal handoff
+from 4600 to 3924 ms while preserving all audio samples and 18 video frames.
+Hardware timing and audible playback with this patch remain unverified. The release
+sources and build hashes are unchanged. Run `python3 tests/test_clean10b_fade.py`
+with a host C compiler and GNU patch to compare both schedules in a temporary directory.
+
 Release **2611231902** (variant C, DDR3-1066, HDMI-TX and MIPI disabled in loader) and its clean-room successor **2611272209** run on the VF320 and boot Linux daily.
 
 **Verified on hardware:**

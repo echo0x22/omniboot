@@ -5,7 +5,7 @@
 #   tests/run.sh SDK      against the loader source inside an HCRTOS SDK tree, to check a tree
 #                         after scripts/install-into-sdk.py
 #
-# Needs python3 and a host C compiler; the USB boot and flash hand-over tests also need the libfdt
+# Needs python3, patch and a host C compiler; the USB boot and flash hand-over tests also need the libfdt
 # headers, the decompressor address test make, the stick update test POSIX threads, the chime
 # tests numpy and Pillow (they are skipped without them). HOST_CFLAGS is passed to the compiler of
 # the USB boot, stick update and flash hand-over tests, for example
@@ -33,3 +33,6 @@ VF320_UPGRADE_SOURCE=$loader/cmd/upgrade.c run "$here/tests" 'test_stick_fota.py
 VF320_BOOT_SOURCE=$loader/main.c VF320_UPGRADE_SOURCE=$loader/cmd/upgrade.c VF320_FDT_SOURCE=$fdt \
 	run "$here/tests" 'test_flash_handover.py'
 VF320_SHOWLOGO_SOURCE=$loader/cmd/showlogo.c run "$here/tools/tests" 'test_*.py'
+if [ "$#" -eq 0 ]; then
+	run "$here/tests" 'test_clean10b_fade.py'
+fi

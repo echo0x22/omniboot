@@ -1,0 +1,131 @@
+--- a/main.c
++++ b/main.c
+@@ -1412,14 +1412,21 @@
+ 		}
+ 		sprintf(loadaddr, "0x%08lx", image_load_addr);
+ 		vf320_ultra_log_boot_stage("kernel-loaded");
+-		/* Keep the loop on screen until the chime ends naturally, then play the 0.72 s
+-		 * fade-out to black so OmniBoot hands Linux a clean black video plane. */
+-		showlogo_chime_wait(4500);
+-		showlogo_chime_fade_out(0, 0);
++		/* The 720 ms video fade can run concurrently with the end of the
++		 * chime. Keep the existing timeout if the audio path stalls. */
++		int wait_left = showlogo_chime_wait_for_video(4500);
++		if (!wait_left)
++			showlogo_chime_fade_out(0, 0);
+ 		if (showlogo_status_loop_running()) {
+ 			showlogo_status_loop_stop();		/* cut the loop cleanly */
+ 			vf320_boot_status("boot_fadeout.264");	/* 0.72 s smooth fade to black */
+ 		}
++		/* The fade might be missing, short or skipped on a second slot.
++		 * Always wait for audio cleanup before releasing display resources. */
++		if (wait_left > 0) {
++			showlogo_chime_wait(wait_left);
++			showlogo_chime_fade_out(0, 0); /* no-op after normal completion */
++		}
+ 		/* VF320: keep DIS output alive for Linux fb; stop only BL AV DMA users. */
+ 		showlogo_shutdown_for_linux();
+ 		vf320_ultra_log_linux_handoff(image_load_addr, (uint32_t)dtb);
+--- a/cmd/showlogo.c
++++ b/cmd/showlogo.c
+@@ -951,6 +951,12 @@
+ #define VF320_CHIME_FO	(48 * 280)	/* 280 ms */
+ static volatile int s_chime_fade_req = 0;
+ static volatile int s_chime_played = 0;
++/* The final 18 video frames take 720 ms. Reserve 80 ms for the 1024-frame
++ * DMA queue, the 30 ms drain and scheduler jitter. This hint only advances
++ * the video. The audio task remains the authority on playback completion. */
++static volatile int s_chime_video_tail;
++static int s_linux_fade;
++#define VF320_VIDEO_OVERLAP_FRAMES (640 * (VF320_CHIME_RATE / 1000))
+ static int s_chime_fo_start = -1;
+ 
+ static void showlogo_chime_scale_pcm(uint8_t *buf, int frames, int offset, int total, int peak)
+@@ -1115,6 +1121,8 @@
+ 		}
+ 		played += frames;
+ 		s_chime_played = played;
++		if (total - played <= VF320_VIDEO_OVERLAP_FRAMES)
++			s_chime_video_tail = 1;
+ 	}
+ 	if (s_chime_cancel)
+ 		goto out;
+@@ -1237,6 +1245,7 @@
+ 		return;
+ 	}
+ 	s_chime_cancel = 0;
++	s_chime_video_tail = 0;
+ 	s_chime_active = 1;
+ 	taskEXIT_CRITICAL();
+ 	s_chime_peak = s_chime_prepared >= 0 ? s_chime_prepared : VF320_CHIME_PEAK_DEFAULT;
+@@ -1269,6 +1278,18 @@
+ 	printf("VF320 pcm logo: fade-out requested after %d ms\n", s_chime_played / (VF320_CHIME_RATE / 1000));
+ }
+ 
++/* Linux only. Split the old wait around the silent video transition.
++ * Muted backlight setup and an unresponsive amp never publish a tail. */
++int showlogo_chime_wait_for_video(int max_ms)
++{
++	while (s_chime_active && !s_chime_video_tail && max_ms > 0) {
++		usleep(10000);
++		max_ms -= 10;
++	}
++	s_linux_fade = max_ms > 0 && s_chime_active && s_chime_video_tail;
++	return max_ms;
++}
++
+ /* Wait (without cancelling) until a running chime has finished, at most max_ms. */
+ void showlogo_chime_wait(int max_ms)
+ {
+@@ -1580,6 +1601,24 @@
+ 	return s_vf_fd;
+ }
+ 
++/* ROMFS holds its mount lock over a read. Let the PCM task get its next
++ * period between 4 KiB reads while Linux's fade overlaps the chime. */
++static int showlogo_read_raw_clip(FILE *fp, uint8_t *data, size_t len)
++{
++	while (len) {
++		size_t n = len;
++		if (s_linux_fade && s_chime_active && n > 4096)
++			n = 4096;
++		if (fread(data, 1, n, fp) != n || ferror(fp))
++			return -1;
++		data += n;
++		len -= n;
++		if (len)
++			usleep(1000);
++	}
++	return 0;
++}
++
+ static int showlogo_raw_h264_play(const char *path, bool play_chime)
+ {
+ 	FILE *fp = NULL;
+@@ -1607,7 +1646,7 @@
+ 	data = malloc(len);
+ 	if (!data)
+ 		goto out;
+-	if (fread(data, 1, len, fp) != (size_t)len)
++	if (showlogo_read_raw_clip(fp, data, len))
+ 		goto out;
+ 
+ 	video_fd = vf_session_ensure();
+@@ -1951,6 +1990,7 @@
+ 	int fd;
+ 	int guard = 0;
+ 
++	s_linux_fade = 0;
+ 	showlogo_status_loop_stop();
+ 
+ 	/* v7: after boot_fadeout.264, fill the hand-off plane with pure black (Y=16, CbCr=128)
+--- a/include/showlogo.h
++++ b/include/showlogo.h
+@@ -14,6 +14,7 @@
+ /* VF320 fast boot (2026-11-17) */
+ int showlogo_chime_prepare(void);
+ void showlogo_chime_async_prepared(const char *path, void (*pre)(void));
++int showlogo_chime_wait_for_video(int max_ms);
+ void showlogo_chime_wait(int max_ms);
+ void showlogo_chime_fade_out(int min_ms, int max_wait_ms);
+ int showlogo_status_loop_running(void);
